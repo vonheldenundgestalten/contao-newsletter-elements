@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.1">
+  <file datatype="php" original="contao/languages/en/tl_newsletter.xlf" source-language="en">
+    <body>
+      <trans-unit id="tl_newsletter.nl_schedule_legend">
+        <source>Scheduled send</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendAt.0">
+        <source>Send at</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendAt.1">
+        <source>The cron job sends the issue from this time on.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendTestOnly.0">
+        <source>Test send only</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendTestOnly.1">
+        <source>Send to the test recipients of the channel. The issue stays unsent.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendApproved.0">
+        <source>Approved for scheduled send</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendApproved.1">
+        <source>Without this approval nothing is sent automatically.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.nlPreview.0">
+        <source>Mail preview</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.nlPreview.1">
+        <source>Show the mail of newsletter ID %s</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.nlContinue.0">
+        <source>Continue send</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.nlContinue.1">
+        <source>Continue the failed send of newsletter ID %s</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.nlCancel.0">
+        <source>Cancel scheduled send</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.nlCancel.1">
+        <source>Cancel the scheduled send of newsletter ID %s</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.1">
+  <file datatype="php" original="contao/languages/en/tl_content.xlf" source-language="en" target-language="de">
+    <body>
+      <trans-unit id="tl_content.nl_imageWidth.0">
+        <source>Image width</source><target>Bildbreite</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_imageWidth.1">
+        <source>Text width or the full width of the mail.</source><target>Textbreite oder volle Breite der Mail.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_imagePosition.0">
+        <source>Image position</source><target>Bildposition</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_imagePosition.1">
+        <source>Side of the image. On phones it is shown first.</source><target>Seite des Bildes. Auf dem Smartphone steht es oben.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_buttonStyle.0">
+        <source>Button style</source><target>Button-Stil</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_buttonStyle.1">
+        <source>Filled or outlined.</source><target>Gefüllt oder mit Rahmen.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_align.0">
+        <source>Alignment</source><target>Ausrichtung</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_align.1">
+        <source>Position of the button.</source><target>Position des Buttons.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_buttonNote.0">
+        <source>Note</source><target>Hinweis</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_buttonNote.1">
+        <source>Small text below the button.</source><target>Kleiner Text unter dem Button.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_dividerMode.0">
+        <source>Type</source><target>Art</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_dividerMode.1">
+        <source>Line or space only.</source><target>Linie oder nur Abstand.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_spacing.0">
+        <source>Size</source><target>Größe</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_spacing.1">
+        <source>16, 32 or 48 pixels.</source><target>16, 32 oder 48 Pixel.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsMode.0">
+        <source>Selection</source><target>Auswahl</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsMode.1">
+        <source>Which news items to show.</source><target>Welche Nachrichten gezeigt werden.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsArchives.0">
+        <source>News archives</source><target>Nachrichtenarchive</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsArchives.1">
+        <source>Archives to take the news from.</source><target>Archive, aus denen die Nachrichten kommen.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsLimit.0">
+        <source>Number of items</source><target>Anzahl</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsLimit.1">
+        <source>How many items.</source><target>Wie viele Nachrichten.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsSince.0">
+        <source>Published since</source><target>Veröffentlicht seit</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsSince.1">
+        <source>All items from this date on.</source><target>Alle Nachrichten ab diesem Datum.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsItems.0">
+        <source>News items</source><target>Nachrichten</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsItems.1">
+        <source>Pick the items and their order.</source><target>Nachrichten und Reihenfolge wählen.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsShowImage.0">
+        <source>Show images</source><target>Bilder anzeigen</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_newsShowImage.1">
+        <source>Show the teaser image of each item.</source><target>Das Teaserbild jeder Nachricht zeigen.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_readMore.0">
+        <source>Link text</source><target>Linktext</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_readMore.1">
+        <source>Defaults to "Read more".</source><target>Standard ist "Weiterlesen".</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_utm.0">
+        <source>Campaign parameters</source><target>Kampagnenparameter</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_utm.1">
+        <source>Add utm_source, utm_medium and utm_campaign to the links.</source><target>utm_source, utm_medium und utm_campaign an die Links anhängen.</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_divider_legend">
+        <source>Divider</source><target>Trenner</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_news_legend">
+        <source>News</source><target>Nachrichten</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_display_legend">
+        <source>Display</source><target>Darstellung</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.content">
+        <source>Text width</source><target>Textbreite</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.full">
+        <source>Full width</source><target>Volle Breite</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.left">
+        <source>Left</source><target>Links</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.right">
+        <source>Right</source><target>Rechts</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.primary">
+        <source>Primary (filled)</source><target>Primär (gefüllt)</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.secondary">
+        <source>Secondary (outlined)</source><target>Sekundär (Rahmen)</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.center">
+        <source>Centred</source><target>Zentriert</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.line">
+        <source>Line</source><target>Linie</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.space">
+        <source>Space</source><target>Abstand</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.s">
+        <source>Small</source><target>Klein</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.m">
+        <source>Medium</source><target>Mittel</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.l">
+        <source>Large</source><target>Groß</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.latest">
+        <source>Latest items</source><target>Neueste Nachrichten</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.since">
+        <source>Since a date</source><target>Seit einem Datum</target>
+      </trans-unit>
+      <trans-unit id="tl_content.nl_options.picked">
+        <source>Picked items</source><target>Ausgewählte Nachrichten</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

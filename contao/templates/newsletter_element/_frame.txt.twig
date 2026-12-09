@@ -1,0 +1,16 @@
+{% autoescape false %}
+{% if web_view_url %}
+{{ 'MSC.nlWebView'|trans(domain='contao_default', locale=locale) }}: {{ web_view_url }}
+
+{% endif %}
+{{ body }}
+
+--
+{% if footer %}
+{{ footer }}
+
+{% endif %}
+{% if unsubscribe_url %}
+{{ 'MSC.nlUnsubscribe'|trans(domain='contao_default', locale=locale) }}: {{ unsubscribe_url }}
+{% endif %}
+{% endautoescape %}

@@ -1,0 +1,34 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            array $theme: '%vhug_newsletter_elements.theme%'
+            array $sendConfig: '%vhug_newsletter_elements.scheduled_send%'
+            $contaoCsrfTokenName: '%contao.csrf_token_name%'
+            Symfony\Component\Mailer\Transport\TransportInterface $transports: '@mailer.transports'
+            Psr\Log\LoggerInterface $logger: '@monolog.logger.contao.cron'
+            Psr\Clock\ClockInterface $clock: '@clock'
+
+    VHUG\NewsletterElementsBundle\:
+        resource: ../src/
+        exclude:
+            - ../src/NewsletterElementsBundle.php
+            - ../src/ContaoManager/
+            - ../src/DependencyInjection/
+            - ../src/Module/
+            - ../src/Element/NewsListElement.php
+            - ../src/Rendering/RenderContext.php
+            - ../src/ScheduledSend/Issue.php
+            - ../src/ScheduledSend/RunResult.php
+
+    # Loaded with System::importStatic() by the back end module
+    VHUG\NewsletterElementsBundle\Backend\NewsletterActions:
+        public: true
+
+    VHUG\NewsletterElementsBundle\Rendering\NewsletterRenderer:
+        public: true
+
+    VHUG\NewsletterElementsBundle\ScheduledSend\SendStorageInterface: '@VHUG\NewsletterElementsBundle\ScheduledSend\DbalSendStorage'
+    VHUG\NewsletterElementsBundle\ScheduledSend\DispatcherInterface: '@VHUG\NewsletterElementsBundle\ScheduledSend\CoreDispatcher'
+    VHUG\NewsletterElementsBundle\ScheduledSend\AlertInterface: '@VHUG\NewsletterElementsBundle\ScheduledSend\MailAlert'

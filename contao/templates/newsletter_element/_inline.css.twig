@@ -1,0 +1,9 @@
+/* Inlined into every element newsletter, whatever frame template is used */
+{# The values come from the bundle configuration; HTML or CSS escaping would break them #}
+{% autoescape false %}
+.nl-rte { font-family: {{ theme.font_family }}; font-size: 16px; line-height: 24px; color: {{ theme.text_color }}; }
+.nl-rte p { margin: 0 0 12px; padding: 0; }
+.nl-rte ul, .nl-rte ol { margin: 0 0 12px; padding: 0 0 0 24px; }
+.nl-rte li { margin: 0 0 4px; padding: 0; }
+.nl-rte a { color: {{ theme.link_color }}; text-decoration: underline; }
+{% endautoescape %}

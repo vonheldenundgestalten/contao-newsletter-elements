@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.1">
+  <file datatype="php" original="contao/languages/en/default.xlf" source-language="en" target-language="de">
+    <body>
+      <trans-unit id="MSC.nlWebView">
+        <source>View in browser</source><target>Im Browser ansehen</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlUnsubscribe">
+        <source>Unsubscribe</source><target>Abmelden</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlReadMore">
+        <source>Read more</source><target>Weiterlesen</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlElementCount">
+        <source>%s element(s)</source><target>%s Element(e)</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlClassic">
+        <source>classic</source><target>klassisch</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlTeaser">
+        <source>Teaser (archive)</source><target>Teaser (Archiv)</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlTeaserHelp">
+        <source>This issue has elements, they are the mail. This text is only the teaser.</source><target>Diese Ausgabe hat Elemente, sie bilden die Mail. Dieser Text ist nur der Teaser.</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlSendElements">
+        <source>This newsletter consists of elements. The preview below does not show them: use "Mail preview" in the list or send a test e-mail.</source><target>Dieser Newsletter besteht aus Elementen. Die Vorschau unten zeigt sie nicht: nutze "Mail-Vorschau" in der Liste oder sende eine Test-Mail.</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlSendScheduled">
+        <source>This issue is approved for a scheduled send. Sending it manually replaces the scheduled send.</source><target>Diese Ausgabe ist für den zeitgesteuerten Versand freigegeben. Ein manueller Versand ersetzt ihn.</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlSendBlocked">
+        <source>The scheduled send of this issue is running or has failed. Use "Continue send" or "Cancel scheduled send".</source><target>Der zeitgesteuerte Versand dieser Ausgabe läuft oder ist abgebrochen. Nutze "Versand fortsetzen" oder "Geplanten Versand abbrechen".</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlNoCron">
+        <source>No command line cron job has run recently. The send then relies on the web cron: small batches, only while the website is visited.</source><target>Es lief zuletzt kein Cronjob auf der Kommandozeile. Der Versand läuft dann über den Web-Cron: in kleinen Paketen und nur, solange die Website besucht wird.</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlStatePlanned">
+        <source>scheduled for %s</source><target>geplant für %s</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlStateTestPlanned">
+        <source>test send scheduled for %s</source><target>Testversand geplant für %s</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlStateSending">
+        <source>sending, %s of %s</source><target>wird versendet, %s von %s</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlStateFailed">
+        <source>failed after %s of %s</source><target>abgebrochen nach %s von %s</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlStateSent">
+        <source>sent %s</source><target>versendet %s</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlStateDryRun">
+        <source>test send done</source><target>Testversand erledigt</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlContinued">
+        <source>The send continues with the next cron run.</source><target>Der Versand wird beim nächsten Cronlauf fortgesetzt.</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlCancelled">
+        <source>The scheduled send has been cancelled.</source><target>Der geplante Versand wurde abgebrochen.</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlCancelledPartly">
+        <source>Cancelled while sending</source><target>Während des Versands abgebrochen</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlNothingToDo">
+        <source>Nothing to do for this issue.</source><target>Für diese Ausgabe ist nichts zu tun.</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlPreviewClassic">
+        <source>This issue has no elements, use the preview of the send page.</source><target>Diese Ausgabe hat keine Elemente, nutze die Vorschau der Versandseite.</target>
+      </trans-unit>
+      <trans-unit id="MSC.nlWarnings">
+        <source>Please check:</source><target>Bitte prüfen:</target>
+      </trans-unit>
+      <trans-unit id="CTE.newsletter">
+        <source>Newsletter elements</source><target>Newsletter-Elemente</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_text.0">
+        <source>Headline and text</source><target>Überschrift und Text</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_text.1">
+        <source>Headline with rich text.</source><target>Überschrift mit formatiertem Text.</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_image.0">
+        <source>Image</source><target>Bild</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_image.1">
+        <source>A single image across the mail.</source><target>Ein einzelnes Bild in der Mail.</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_text_image.0">
+        <source>Text and image</source><target>Text und Bild</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_text_image.1">
+        <source>Text next to an image, stacked on phones.</source><target>Text neben einem Bild, auf dem Smartphone untereinander.</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_button.0">
+        <source>Button</source><target>Button</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_button.1">
+        <source>A call to action.</source><target>Eine Handlungsaufforderung.</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_divider.0">
+        <source>Divider or spacer</source><target>Trenner oder Abstand</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_divider.1">
+        <source>A line or empty space.</source><target>Eine Linie oder Leerraum.</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_news_list.0">
+        <source>News teasers</source><target>News-Teaser</target>
+      </trans-unit>
+      <trans-unit id="CTE.nl_news_list.1">
+        <source>Teasers of news items with links.</source><target>Anrisstexte von Nachrichten mit Links.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

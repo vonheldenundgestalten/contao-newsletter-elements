@@ -1,0 +1,7 @@
+{% extends "@Contao/newsletter_element/_base.html.twig" %}
+{% import "@Contao/newsletter_element/_macros.html.twig" as nl %}
+
+{% block content %}
+{{ nl.headline(headline, theme) }}
+<div class="nl-rte">{{ text|sanitize_html('contao')|raw }}</div>
+{% endblock %}

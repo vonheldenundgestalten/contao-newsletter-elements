@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.1">
+  <file datatype="php" original="contao/languages/en/tl_newsletter_channel.xlf" source-language="en">
+    <body>
+      <trans-unit id="tl_newsletter_channel.nl_elements_legend">
+        <source>Newsletter elements and scheduled send</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter_channel.nl_unsubscribePage.0">
+        <source>Unsubscribe page</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter_channel.nl_unsubscribePage.1">
+        <source>Page with the unsubscribe module, linked in the footer.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter_channel.nl_footer.0">
+        <source>Mail footer</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter_channel.nl_footer.1">
+        <source>Plain text, for example the imprint.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter_channel.nl_testRecipients.0">
+        <source>Test recipients</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter_channel.nl_testRecipients.1">
+        <source>Comma separated e-mail addresses for the test send.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

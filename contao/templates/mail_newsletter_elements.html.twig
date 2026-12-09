@@ -1,0 +1,71 @@
+{# Neutral frame: 600px card, preheader, footer, dark mode. Override or copy it for your design. #}
+<!DOCTYPE html>
+<html lang="{{ locale|split('_')|first }}" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="{{ charset }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{ title }}</title>
+<!--[if mso]>
+<style>table, td, p, a, h1, h2, h3, li, div { font-family: Arial, Helvetica, sans-serif !important; }</style>
+<![endif]-->
+{% block styles %}
+<style>
+  body { margin: 0 !important; padding: 0 !important; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+  img { border: 0; -ms-interpolation-mode: bicubic; }
+  @media (max-width: 619.98px) {
+    .nl-px { padding-left: 20px !important; padding-right: 20px !important; }
+    .nl-col { max-width: 100% !important; }
+    .nl-col .nl-img { max-width: 100% !important; }
+    .nl-thumb { width: 96px !important; }
+  }
+</style>
+<style>
+  @media (prefers-color-scheme: dark) {
+    .nl-page { background-color: #121212 !important; }
+    .nl-card { background-color: #1e1e1e !important; }
+    .nl-h { color: #ffffff !important; }
+    .nl-body, .nl-rte { color: #dddddd !important; }
+    .nl-muted { color: #aaaaaa !important; }
+    .nl-rte a, .nl-link { color: #8ab4f8 !important; }
+    .nl-line { border-color: #444444 !important; }
+  }
+  [data-ogsc] .nl-h { color: #ffffff !important; }
+  [data-ogsc] .nl-body, [data-ogsc] .nl-rte { color: #dddddd !important; }
+  [data-ogsb] .nl-card { background-color: #1e1e1e !important; }
+</style>
+{% endblock %}
+</head>
+<body class="nl-page" style="margin:0;padding:0;width:100%;background-color:{{ theme.page_background }};">
+{% if preheader %}
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{{ preheader }}</div>
+{% endif %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="nl-page" style="width:100%;background-color:{{ theme.page_background }};">
+<tr><td align="center" style="padding:24px 8px;">
+<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;">
+{% block header %}
+{% if web_view_url %}
+<tr><td align="center" style="padding:0 16px 12px;font-family:{{ theme.font_family }};font-size:13px;line-height:18px;">
+<a href="{{ web_view_url }}" class="nl-muted" style="color:{{ theme.muted_color }};text-decoration:underline;">{{ 'MSC.nlWebView'|trans(domain='contao_default', locale=locale) }}</a>
+</td></tr>
+{% endif %}
+{% endblock %}
+<tr><td class="nl-card" bgcolor="{{ theme.card_background }}" style="padding:20px 0;background-color:{{ theme.card_background }};text-align:left;">
+{% block body %}{{ body|raw }}{% endblock %}
+</td></tr>
+{% block footer %}
+<tr><td align="center" class="nl-muted" style="padding:16px;font-family:{{ theme.font_family }};font-size:13px;line-height:20px;color:{{ theme.muted_color }};text-align:center;">
+{% if footer %}<p style="margin:0 0 8px;">{{ footer|nl2br }}</p>{% endif %}
+{% if unsubscribe_url %}<p style="margin:0;"><a href="{{ unsubscribe_url }}" class="nl-muted" style="color:{{ theme.muted_color }};text-decoration:underline;">{{ 'MSC.nlUnsubscribe'|trans(domain='contao_default', locale=locale) }}</a></p>{% endif %}
+</td></tr>
+{% endblock %}
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</body>
+</html>

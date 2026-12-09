@@ -1,0 +1,14 @@
+{% extends "@Contao/newsletter_element/_base.html.twig" %}
+
+{% block cell_style %}padding:0 32px;{% endblock %}
+
+{% block content %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" data-text-skip>
+{% if line %}
+<tr><td height="{{ height // 2 }}" style="height:{{ height // 2 }}px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td class="nl-line" style="border-top:1px solid {{ theme.line_color }};font-size:0;line-height:0;" height="{{ height // 2 }}">&nbsp;</td></tr>
+{% else %}
+<tr><td height="{{ height }}" style="height:{{ height }}px;font-size:0;line-height:0;">&nbsp;</td></tr>
+{% endif %}
+</table>
+{% endblock %}

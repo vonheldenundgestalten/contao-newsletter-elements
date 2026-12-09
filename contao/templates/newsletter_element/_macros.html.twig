@@ -1,0 +1,9 @@
+{% macro headline(headline, theme) %}
+{% if headline.text %}
+<{{ headline.tag }} class="nl-h" style="margin:0 0 12px;padding:0;font-family:{{ theme.font_family }};font-size:{{ headline.tag == 'h1' ? '28px' : (headline.tag == 'h2' ? '22px' : '18px') }};line-height:1.3;font-weight:700;color:{{ theme.heading_color }};">{{ headline.text }}</{{ headline.tag }}>
+{% endif %}
+{% endmacro %}
+
+{% macro image(image, theme, radius) %}
+{% if image.link %}<a href="{{ image.link }}">{% endif %}<img class="nl-img" src="{{ image.src }}" width="{{ image.width }}"{% if image.height %} height="{{ image.height }}"{% endif %} alt="{{ image.alt }}" style="display:block;width:100%;max-width:{{ image.width }}px;height:auto;border:0;">{% if image.link %}</a>{% endif %}
+{% endmacro %}

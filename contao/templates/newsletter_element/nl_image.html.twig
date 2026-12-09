@@ -1,0 +1,13 @@
+{% extends "@Contao/newsletter_element/_base.html.twig" %}
+{% import "@Contao/newsletter_element/_macros.html.twig" as nl %}
+
+{% block cell_class %}{{ full_width ? '' : 'nl-px' }}{% endblock %}
+{% block cell_style %}padding:{{ full_width ? '12px 0' : '12px 32px' }};{% endblock %}
+
+{% block content %}
+{{ nl.headline(headline, theme) }}
+{{ nl.image(image, theme) }}
+{% if image.caption %}
+<p class="nl-muted" style="margin:8px 0 0;font-family:{{ theme.font_family }};font-size:14px;line-height:20px;color:{{ theme.muted_color }};{% if full_width %}padding:0 32px;{% endif %}">{{ image.caption|sanitize_html('contao')|raw }}</p>
+{% endif %}
+{% endblock %}
