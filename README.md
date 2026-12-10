@@ -13,10 +13,16 @@ The core newsletter stays in charge of channels, recipients, double opt-in, unsu
 
 ## Installation
 
+This is a beta (0.9). The package is not on Packagist yet, so add the GitHub repository first:
+
 ```
-composer require vhugtech/contao-newsletter-elements
+composer config repositories.newsletter-elements vcs https://github.com/vonheldenundgestalten/contao-newsletter-elements
+composer require vhugtech/contao-newsletter-elements:^0.9
 vendor/bin/contao-console contao:migrate
 ```
+
+Contao Manager users need the same `repositories` entry in the `composer.json` of their installation
+before they can add the package (`"type": "vcs"` with the URL above).
 
 Scheduled sending runs with the normal Contao cron. A command line cron job is recommended,
 as for Contao in general:
