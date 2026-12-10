@@ -17,8 +17,29 @@ use Contao\StringUtil;
  */
 class MailImageFactory
 {
-    public function __construct(private readonly Studio $studio)
+    /**
+     * @param list<string> $imageSizes Names of the configured sizes, with leading underscore
+     */
+    public function __construct(
+        private readonly Studio $studio,
+        private readonly array $imageSizes = [],
+    ) {
+    }
+
+    /**
+     * The size of the host project if it defines one, otherwise our own.
+     */
+    public function defaultSize(string $preferred, string $fallback): string
     {
+        return \in_array('_'.$preferred, $this->imageSizes, true) ? '_'.$preferred : $fallback;
+    }
+
+    /**
+     * @param string|null $size The serialized value of an image size field
+     */
+    public static function isEmptySize(string|null $size): bool
+    {
+        return [] === array_filter(StringUtil::deserialize($size, true));
     }
 
     /**
@@ -30,10 +51,9 @@ class MailImageFactory
             return null;
         }
 
-        $size = StringUtil::deserialize($model->size, true);
         $builder = $this->studio->createFigureBuilder()
             ->fromUuid($model->singleSRC)
-            ->setSize(empty($size[2]) && empty($size[0]) && empty($size[1]) ? $defaultSize : $model->size)
+            ->setSize(self::isEmptySize($model->size) ? $defaultSize : $model->size)
         ;
 
         if ($model->overwriteMeta) {

@@ -88,6 +88,9 @@ vhug_newsletter_elements:
         button_background: '#1a4fa0'
         button_color: '#ffffff'
         button_radius: '4px'
+    tracking:
+        campaign: ~                   # mtm_campaign, e.g. 'nl-{year}-{month}'; default: issue alias
+        content: news                 # mtm_content is this plus the position: news-1, news-2
     scheduled_send:
         batch_size: 50                # command line
         web_batch_size: 10
@@ -100,7 +103,38 @@ vhug_newsletter_elements:
 ```
 
 The image sizes `newsletter_full`, `newsletter_content`, `newsletter_half` and `newsletter_thumb`
-can be redefined under `contao.image.sizes`.
+can be redefined under `contao.image.sizes`. If your project defines `newsletter_image` and/or
+`newsletter_textimage` there, the image element and the text and image / news elements use them
+instead. A size picked in the element always wins. Mails have one image source, so make the width
+twice the display width and use jpg, png or gif.
+
+## Embedded fonts (off by default)
+
+Web fonts are normally loaded from your website. If the mail should carry them itself, list them:
+
+```yaml
+vhug_newsletter_elements:
+    theme:
+        embed_fonts:
+            - { family: MyFont, weight: 400, file: files/fonts/myfont-regular.woff2 }
+```
+
+Check the font licence first, and mind the size: Gmail clips mails whose HTML is larger than
+102 KB, which two ordinary font files already exceed. Keep font rules of your frame outside of
+media queries, Thunderbird does not apply them there.
+
+## News element
+
+Pick news items and their order, or take the latest ones or those since a date (needs the news
+bundle). Image, headline, teaser and link come from the news item. With "campaign parameters" the
+links get `mtm_campaign`, `mtm_source=newsletter`, `mtm_medium=email` and `mtm_content` (Matomo;
+source, medium and content need Matomo's MarketingCampaignsReporting plugin).
+
+## Web view and test mails
+
+The newsletter reader shows sent issues. In test mails and previews of an unsent issue the web view
+link carries a signature that is valid for 30 days: the reader shows the draft only with it,
+uncached and with `noindex`. Anyone who gets that link can see the draft.
 
 ## Theming
 

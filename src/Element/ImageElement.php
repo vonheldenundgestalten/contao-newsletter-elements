@@ -19,7 +19,7 @@ class ImageElement extends AbstractNewsletterElement
     public function buildContext(ContentModel $model, RenderContext $context): array|null
     {
         $full = 'full' === $model->nl_imageWidth;
-        $image = $this->images->fromContentModel($model, $full ? '_newsletter_full' : '_newsletter_content', $full ? 600 : 536, $context);
+        $image = $this->images->fromContentModel($model, $this->images->defaultSize('newsletter_image', $full ? '_newsletter_full' : '_newsletter_content'), $full ? 600 : 536, $context);
 
         if (null === $image) {
             return null;

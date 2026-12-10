@@ -14,14 +14,14 @@
 <div dir="{{ direction }}">
 {% if image %}
 <div class="nl-col" style="display:inline-block;width:100%;max-width:276px;vertical-align:top;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td dir="ltr" style="padding:0 8px 12px;text-align:left;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td dir="ltr" style="vertical-align:top;padding:0 8px 12px;text-align:left;">
 {{ nl.image(image, theme) }}
 </td></tr></table>
 </div>
 <!--[if mso]></td><td width="276" valign="top"><![endif]-->
 {% endif %}
 <div class="nl-col" style="display:inline-block;width:100%;max-width:276px;vertical-align:top;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td dir="ltr" style="padding:0 8px 12px;text-align:left;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td dir="ltr" style="vertical-align:top;padding:0 8px 12px;text-align:left;">
 {{ nl.headline(headline, theme) }}
 <div class="nl-rte">{{ text|sanitize_html('contao')|raw }}</div>
 </td></tr></table>

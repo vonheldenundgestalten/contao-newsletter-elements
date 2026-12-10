@@ -15,6 +15,7 @@ use Contao\NewsletterModel;
 use Contao\PageModel;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpFoundation\UriSigner;
 use Symfony\Component\Routing\Exception\ExceptionInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RequestContext as RouterContext;
@@ -46,6 +47,8 @@ class NewsletterRenderer implements ResetInterface
         private readonly ContentUrlGenerator $urlGenerator,
         private readonly RequestStack $requestStack,
         private readonly UrlGeneratorInterface $router,
+        private readonly UriSigner $uriSigner,
+        private readonly FontEmbedder $fonts,
         private readonly array $theme,
     ) {
     }
@@ -105,7 +108,7 @@ class NewsletterRenderer implements ResetInterface
 
         $css = $this->twig->render('@Contao/newsletter_element/_inline.css.twig', ['theme' => $this->theme]);
 
-        return (new CssToInlineStyles())->convert($html, $css);
+        return $this->fonts->embed((new CssToInlineStyles())->convert($html, $css));
     }
 
     /**
@@ -268,6 +271,11 @@ class NewsletterRenderer implements ResetInterface
 
             if ($channel?->jumpTo && ($model = NewsletterModel::findById($id))) {
                 $webView = $this->url($model, $context);
+
+                // The reader shows an unsent issue only with this signature (test sends and previews)
+                if ('' !== $webView && !$model->sent) {
+                    $webView = $this->uriSigner->sign($webView, new \DateInterval('P30D'));
+                }
             }
 
             if ($channel?->nl_unsubscribePage && ($page = PageModel::findById($channel->nl_unsubscribePage))) {

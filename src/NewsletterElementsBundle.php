@@ -9,6 +9,7 @@ use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+use VHUG\NewsletterElementsBundle\DependencyInjection\ImageSizesPass;
 use VHUG\NewsletterElementsBundle\DependencyInjection\NewsletterElementPass;
 use VHUG\NewsletterElementsBundle\Element\NewsListElement;
 
@@ -37,6 +38,7 @@ class NewsletterElementsBundle extends AbstractBundle
 
         // Before Contao's fragment pass, after the autoconfiguration
         $container->addCompilerPass(new NewsletterElementPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 10);
+        $container->addCompilerPass(new ImageSizesPass());
     }
 
     public function configure(DefinitionConfigurator $definition): void
@@ -47,8 +49,21 @@ class NewsletterElementsBundle extends AbstractBundle
             $theme->scalarNode($name)->defaultValue($default)->end();
         }
 
+        // Off by default, see Rendering\FontEmbedder
+        $font = $theme->arrayNode('embed_fonts')->arrayPrototype()->children();
+        $font->scalarNode('family')->isRequired()->end();
+        $font->integerNode('weight')->defaultValue(400)->end();
+        $font->scalarNode('file')->isRequired()->info('woff2 file, relative to the project directory')->end();
+
         $definition->rootNode()
             ->children()
+                ->arrayNode('tracking')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->scalarNode('campaign')->defaultNull()->info('mtm_campaign. {year} and {month} of the issue date are replaced. Defaults to the issue alias')->end()
+                        ->scalarNode('content')->defaultValue('news')->info('mtm_content is this value plus the position of the news item, e.g. news-1')->end()
+                    ->end()
+                ->end()
                 ->arrayNode('scheduled_send')
                     ->addDefaultsIfNotSet()
                     ->children()
@@ -96,12 +111,17 @@ class NewsletterElementsBundle extends AbstractBundle
         $container->parameters()
             ->set('vhug_newsletter_elements.theme', $config['theme'])
             ->set('vhug_newsletter_elements.scheduled_send', $config['scheduled_send'])
+            ->set('vhug_newsletter_elements.tracking', $config['tracking'])
+            // Filled by the ImageSizesPass
+            ->set('vhug_newsletter_elements.image_sizes', [])
         ;
 
         $container->import('../config/services.yaml');
 
         if (isset($builder->getParameter('kernel.bundles')['ContaoNewsBundle'])) {
-            $container->services()->set(NewsListElement::class)->autowire()->autoconfigure();
+            $container->services()->set(NewsListElement::class)->autowire()->autoconfigure()
+                ->arg('$tracking', '%vhug_newsletter_elements.tracking%')
+            ;
         }
     }
 }

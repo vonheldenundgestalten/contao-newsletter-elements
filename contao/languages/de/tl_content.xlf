@@ -86,11 +86,11 @@
       <trans-unit id="tl_content.nl_readMore.1">
         <source>Defaults to "Read more".</source><target>Standard ist "Weiterlesen".</target>
       </trans-unit>
-      <trans-unit id="tl_content.nl_utm.0">
+      <trans-unit id="tl_content.nl_mtm.0">
         <source>Campaign parameters</source><target>Kampagnenparameter</target>
       </trans-unit>
-      <trans-unit id="tl_content.nl_utm.1">
-        <source>Add utm_source, utm_medium and utm_campaign to the links.</source><target>utm_source, utm_medium und utm_campaign an die Links anhängen.</target>
+      <trans-unit id="tl_content.nl_mtm.1">
+        <source>Add Matomo parameters (mtm_campaign, mtm_source, mtm_medium, mtm_content) to the links.</source><target>Matomo-Parameter (mtm_campaign, mtm_source, mtm_medium, mtm_content) an die Links anhängen.</target>
       </trans-unit>
       <trans-unit id="tl_content.nl_divider_legend">
         <source>Divider</source><target>Trenner</target>

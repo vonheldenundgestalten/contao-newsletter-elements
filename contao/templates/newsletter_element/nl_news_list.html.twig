@@ -7,9 +7,9 @@
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr>
 {% if item.image %}
-<td class="nl-thumb" data-text-skip width="136" valign="top" style="width:136px;padding:8px 16px 8px 0;"><a href="{{ item.url }}">{{ nl.image(item.image, theme) }}</a></td>
+<td class="nl-thumb" data-text-skip width="136" valign="top" style="vertical-align:top;width:136px;padding:8px 16px 8px 0;"><a href="{{ item.url }}">{{ nl.image(item.image, theme) }}</a></td>
 {% endif %}
-<td valign="top" style="padding:8px 0;font-family:{{ theme.font_family }};">
+<td valign="top" style="vertical-align:top;padding:8px 0;font-family:{{ theme.font_family }};">
 <h3 class="nl-h" style="margin:0 0 4px;font-size:18px;line-height:24px;font-weight:700;color:{{ theme.heading_color }};"><a href="{{ item.url }}" class="nl-h" style="color:{{ theme.heading_color }};text-decoration:none;">{{ item.headline }}</a></h3>
 {% if item.teaser %}
 <p class="nl-body" style="margin:0 0 4px;font-size:15px;line-height:22px;color:{{ theme.text_color }};">{{ item.teaser }}</p>

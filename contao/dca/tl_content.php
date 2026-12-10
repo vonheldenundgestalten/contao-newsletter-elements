@@ -37,12 +37,12 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['nl_buttonNote'] = [
 // News list, only with the news bundle
 if (isset(System::getContainer()->getParameter('kernel.bundles')['ContaoNewsBundle'])) {
     $GLOBALS['TL_DCA']['tl_content']['palettes']['__selector__'][] = 'nl_newsMode';
-    $GLOBALS['TL_DCA']['tl_content']['palettes']['nl_news_list'] = $common.'{nl_news_legend},nl_newsMode;{nl_display_legend},nl_newsShowImage,size,nl_readMore,nl_utm'.$end;
+    $GLOBALS['TL_DCA']['tl_content']['palettes']['nl_news_list'] = $common.'{nl_news_legend},nl_newsMode;{nl_display_legend},nl_newsShowImage,size,nl_readMore,nl_mtm'.$end;
     $GLOBALS['TL_DCA']['tl_content']['subpalettes']['nl_newsMode_latest'] = 'nl_newsArchives,nl_newsLimit';
     $GLOBALS['TL_DCA']['tl_content']['subpalettes']['nl_newsMode_since'] = 'nl_newsArchives,nl_newsSince';
     $GLOBALS['TL_DCA']['tl_content']['subpalettes']['nl_newsMode_picked'] = 'nl_newsItems';
 
-    $GLOBALS['TL_DCA']['tl_content']['fields']['nl_newsMode'] = $select(['latest', 'since', 'picked']);
+    $GLOBALS['TL_DCA']['tl_content']['fields']['nl_newsMode'] = $select(['picked', 'latest', 'since']);
     $GLOBALS['TL_DCA']['tl_content']['fields']['nl_newsMode']['eval']['submitOnChange'] = true;
 
     $GLOBALS['TL_DCA']['tl_content']['fields']['nl_newsArchives'] = [
@@ -78,9 +78,9 @@ if (isset(System::getContainer()->getParameter('kernel.bundles')['ContaoNewsBund
         'eval' => ['maxlength' => 64, 'tl_class' => 'w50'],
         'sql' => ['type' => 'string', 'length' => 64, 'default' => ''],
     ];
-    $GLOBALS['TL_DCA']['tl_content']['fields']['nl_utm'] = [
+    $GLOBALS['TL_DCA']['tl_content']['fields']['nl_mtm'] = [
         'inputType' => 'checkbox',
-        'eval' => ['tl_class' => 'w50'],
-        'sql' => ['type' => 'boolean', 'default' => false],
+        'eval' => ['tl_class' => 'w50 m12'],
+        'sql' => ['type' => 'boolean', 'default' => true],
     ];
 }
