@@ -47,10 +47,13 @@ class MailRulesTest extends TestCase
 
     public function testPrefersTheImageSizeOfTheHostProject(): void
     {
-        $factory = new MailImageFactory($this->createStub(Studio::class), ['_newsletter_image']);
+        $defaults = ['nl_image' => 'newsletter_image', 'nl_text_image' => 'newsletter_textimage'];
+        $factory = new MailImageFactory($this->createStub(Studio::class), ['_newsletter_image'], $defaults);
 
-        $this->assertSame('_newsletter_image', $factory->defaultSize('newsletter_image', '_newsletter_content'));
-        $this->assertSame('_newsletter_half', $factory->defaultSize('newsletter_textimage', '_newsletter_half'));
+        $this->assertSame('_newsletter_image', $factory->defaultSize('nl_image', '_newsletter_content'));
+        $this->assertSame('_newsletter_half', $factory->defaultSize('nl_text_image', '_newsletter_half'));
+        $this->assertNull($factory->configuredSize('nl_text_image'));
+        $this->assertNull($factory->configuredSize('nl_text'));
         $this->assertTrue(MailImageFactory::isEmptySize(null));
         $this->assertTrue(MailImageFactory::isEmptySize(serialize(['', '', ''])));
         $this->assertFalse(MailImageFactory::isEmptySize(serialize(['', '', '_x'])));

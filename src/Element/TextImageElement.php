@@ -21,7 +21,7 @@ class TextImageElement extends AbstractNewsletterElement
         return [
             'headline' => $this->headline($model),
             'text' => (string) $model->text,
-            'image' => $this->images->fromContentModel($model, $this->images->defaultSize('newsletter_textimage', '_newsletter_half'), 252, $context),
+            'image' => $this->images->fromContentModel($model, $this->images->defaultSize('nl_text_image', '_newsletter_half'), 252, $context),
             'position' => 'right' === $model->nl_imagePosition ? 'right' : 'left',
         ];
     }

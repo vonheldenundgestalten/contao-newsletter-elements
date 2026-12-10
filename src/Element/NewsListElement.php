@@ -49,7 +49,7 @@ class NewsListElement extends AbstractNewsletterElement
             $image = null;
 
             if ($model->nl_newsShowImage && $news->addImage && $news->singleSRC) {
-                $size = MailImageFactory::isEmptySize($model->size) ? $this->images->defaultSize('newsletter_textimage', '_newsletter_thumb') : $model->size;
+                $size = MailImageFactory::isEmptySize($model->size) ? $this->images->defaultSize('nl_news_list', '_newsletter_thumb') : $model->size;
 
                 if ($image = $this->images->fromUuid($news->singleSRC, $size, 120, $context)) {
                     // The whole thumbnail links to the news item

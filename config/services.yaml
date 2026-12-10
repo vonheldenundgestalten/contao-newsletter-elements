@@ -6,6 +6,7 @@ services:
             array $theme: '%vhug_newsletter_elements.theme%'
             array $sendConfig: '%vhug_newsletter_elements.scheduled_send%'
             array $imageSizes: '%vhug_newsletter_elements.image_sizes%'
+            array $defaultSizes: '%vhug_newsletter_elements.default_sizes%'
             string $projectDir: '%kernel.project_dir%'
             $contaoCsrfTokenName: '%contao.csrf_token_name%'
             Symfony\Component\Mailer\Transport\TransportInterface $transports: '@mailer.transports'

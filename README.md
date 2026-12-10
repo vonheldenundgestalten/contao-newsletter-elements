@@ -94,6 +94,10 @@ vhug_newsletter_elements:
         button_background: '#1a4fa0'
         button_color: '#ffffff'
         button_radius: '4px'
+    default_sizes:                    # preselected in the element, ignored if the size is not defined
+        nl_image: newsletter_image
+        nl_text_image: newsletter_textimage
+        nl_news_list: newsletter_textimage
     tracking:
         campaign: ~                   # mtm_campaign, e.g. 'nl-{year}-{month}'; default: issue alias
         content: news                 # mtm_content is this plus the position: news-1, news-2
@@ -110,8 +114,8 @@ vhug_newsletter_elements:
 
 The image sizes `newsletter_full`, `newsletter_content`, `newsletter_half` and `newsletter_thumb`
 can be redefined under `contao.image.sizes`. If your project defines `newsletter_image` and/or
-`newsletter_textimage` there, the image element and the text and image / news elements use them
-instead. A size picked in the element always wins. Mails have one image source, so make the width
+`newsletter_textimage` there (or the names set in `default_sizes`), saving an image, text and image or
+news element without a size preselects them. A size picked in the element always wins. Mails have one image source, so make the width
 twice the display width and use jpg, png or gif.
 
 ## Embedded fonts (off by default)

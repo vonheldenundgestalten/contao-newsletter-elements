@@ -57,6 +57,15 @@ class NewsletterElementsBundle extends AbstractBundle
 
         $definition->rootNode()
             ->children()
+                ->arrayNode('default_sizes')
+                    ->info('Image size (name under contao.image.sizes) per element type, preselected in the element. Ignored if not defined')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->scalarNode('nl_image')->defaultValue('newsletter_image')->end()
+                        ->scalarNode('nl_text_image')->defaultValue('newsletter_textimage')->end()
+                        ->scalarNode('nl_news_list')->defaultValue('newsletter_textimage')->end()
+                    ->end()
+                ->end()
                 ->arrayNode('tracking')
                     ->addDefaultsIfNotSet()
                     ->children()
@@ -112,6 +121,7 @@ class NewsletterElementsBundle extends AbstractBundle
             ->set('vhug_newsletter_elements.theme', $config['theme'])
             ->set('vhug_newsletter_elements.scheduled_send', $config['scheduled_send'])
             ->set('vhug_newsletter_elements.tracking', $config['tracking'])
+            ->set('vhug_newsletter_elements.default_sizes', $config['default_sizes'])
             // Filled by the ImageSizesPass
             ->set('vhug_newsletter_elements.image_sizes', [])
         ;

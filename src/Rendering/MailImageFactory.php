@@ -18,20 +18,32 @@ use Contao\StringUtil;
 class MailImageFactory
 {
     /**
-     * @param list<string> $imageSizes Names of the configured sizes, with leading underscore
+     * @param list<string>          $imageSizes   Names of the configured sizes, with leading underscore
+     * @param array<string, string> $defaultSizes Size name per element type, see "default_sizes"
      */
     public function __construct(
         private readonly Studio $studio,
         private readonly array $imageSizes = [],
+        private readonly array $defaultSizes = [],
     ) {
+    }
+
+    /**
+     * The size configured for the element type if the project defines it.
+     */
+    public function configuredSize(string $type): string|null
+    {
+        $name = '_'.($this->defaultSizes[$type] ?? '');
+
+        return \in_array($name, $this->imageSizes, true) ? $name : null;
     }
 
     /**
      * The size of the host project if it defines one, otherwise our own.
      */
-    public function defaultSize(string $preferred, string $fallback): string
+    public function defaultSize(string $type, string $fallback): string
     {
-        return \in_array('_'.$preferred, $this->imageSizes, true) ? '_'.$preferred : $fallback;
+        return $this->configuredSize($type) ?? $fallback;
     }
 
     /**
