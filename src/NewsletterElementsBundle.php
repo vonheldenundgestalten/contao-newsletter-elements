@@ -9,7 +9,6 @@ use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
-use VHUG\NewsletterElementsBundle\DependencyInjection\ImageSizesPass;
 use VHUG\NewsletterElementsBundle\DependencyInjection\NewsletterElementPass;
 use VHUG\NewsletterElementsBundle\Element\NewsListElement;
 
@@ -38,7 +37,6 @@ class NewsletterElementsBundle extends AbstractBundle
 
         // Before Contao's fragment pass, after the autoconfiguration
         $container->addCompilerPass(new NewsletterElementPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 10);
-        $container->addCompilerPass(new ImageSizesPass());
     }
 
     public function configure(DefinitionConfigurator $definition): void
@@ -57,15 +55,6 @@ class NewsletterElementsBundle extends AbstractBundle
 
         $definition->rootNode()
             ->children()
-                ->arrayNode('default_sizes')
-                    ->info('Image size (name under contao.image.sizes) per element type, preselected in the element. Ignored if not defined')
-                    ->addDefaultsIfNotSet()
-                    ->children()
-                        ->scalarNode('nl_image')->defaultValue('newsletter_image')->end()
-                        ->scalarNode('nl_text_image')->defaultValue('newsletter_textimage')->end()
-                        ->scalarNode('nl_news_list')->defaultValue('newsletter_textimage')->end()
-                    ->end()
-                ->end()
                 ->arrayNode('tracking')
                     ->addDefaultsIfNotSet()
                     ->children()
@@ -121,9 +110,6 @@ class NewsletterElementsBundle extends AbstractBundle
             ->set('vhug_newsletter_elements.theme', $config['theme'])
             ->set('vhug_newsletter_elements.scheduled_send', $config['scheduled_send'])
             ->set('vhug_newsletter_elements.tracking', $config['tracking'])
-            ->set('vhug_newsletter_elements.default_sizes', $config['default_sizes'])
-            // Filled by the ImageSizesPass
-            ->set('vhug_newsletter_elements.image_sizes', [])
         ;
 
         $container->import('../config/services.yaml');

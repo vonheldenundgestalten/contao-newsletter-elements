@@ -4,10 +4,7 @@ declare(strict_types=1);
 
 namespace VHUG\NewsletterElementsBundle\Tests\Rendering;
 
-use Contao\CoreBundle\Image\Studio\Studio;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use VHUG\NewsletterElementsBundle\DependencyInjection\ImageSizesPass;
 use VHUG\NewsletterElementsBundle\Element\NewsListElement;
 use VHUG\NewsletterElementsBundle\Rendering\FontEmbedder;
 use VHUG\NewsletterElementsBundle\Rendering\MailImageFactory;
@@ -45,28 +42,11 @@ class MailRulesTest extends TestCase
         $this->assertSame('nl-2026-05', NewsListElement::campaign('nl-{year}-{month}', $issue));
     }
 
-    public function testPrefersTheImageSizeOfTheHostProject(): void
+    public function testRecognizesAnEmptyImageSize(): void
     {
-        $defaults = ['nl_image' => 'newsletter_image', 'nl_text_image' => 'newsletter_textimage'];
-        $factory = new MailImageFactory($this->createStub(Studio::class), ['_newsletter_image'], $defaults);
-
-        $this->assertSame('_newsletter_image', $factory->defaultSize('nl_image', '_newsletter_content'));
-        $this->assertSame('_newsletter_half', $factory->defaultSize('nl_text_image', '_newsletter_half'));
-        $this->assertNull($factory->configuredSize('nl_text_image'));
-        $this->assertNull($factory->configuredSize('nl_text'));
         $this->assertTrue(MailImageFactory::isEmptySize(null));
         $this->assertTrue(MailImageFactory::isEmptySize(serialize(['', '', ''])));
         $this->assertFalse(MailImageFactory::isEmptySize(serialize(['', '', '_x'])));
-    }
-
-    public function testCollectsTheConfiguredImageSizes(): void
-    {
-        $container = new ContainerBuilder();
-        $container->register('contao.image.picture_factory')->addMethodCall('setPredefinedSizes', [['_newsletter_image' => []]]);
-
-        (new ImageSizesPass())->process($container);
-
-        $this->assertSame(['_newsletter_image'], $container->getParameter('vhug_newsletter_elements.image_sizes'));
     }
 
     public function testEmbedsFontsOnlyWhenConfigured(): void
