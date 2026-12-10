@@ -55,6 +55,8 @@ class TemplatesTest extends TestCase
         $this->assertStringNotContainsString('loading=', $html);
         $this->assertStringContainsString('Title &lt;x&gt;', $html);
         $this->assertStringContainsString('A<br />', $frame);
+        // Apple Mail must not turn bare domains into blue links
+        $this->assertStringContainsString('.nl-card a:not([style])', $html);
         $this->assertStringContainsString('&lt;B&gt;', $html);
         // Conditional comments for Outlook survive the inliner
         $this->assertStringContainsString('<!--[if mso]></td><td width="276" valign="top"><![endif]-->', $html);

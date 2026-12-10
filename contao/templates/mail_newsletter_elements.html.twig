@@ -5,6 +5,7 @@
 <meta charset="{{ charset }}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <title>{{ title }}</title>
@@ -16,6 +17,11 @@
   body { margin: 0 !important; padding: 0 !important; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
   table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
   img { border: 0; -ms-interpolation-mode: bicubic; }
+  /* Apple Mail links bare domains, dates and numbers on its own: keep them looking like text.
+     Inside a media query, so the inliner does not apply :not([style]) to links it styles later. */
+  @media screen {
+    a[x-apple-data-detectors], .nl-card a:not([style]), .nl-muted a:not([style]) { color: inherit !important; text-decoration: none !important; }
+  }
   @media (max-width: 619.98px) {
     .nl-px { padding-left: 20px !important; padding-right: 20px !important; }
     .nl-col { max-width: 100% !important; }
