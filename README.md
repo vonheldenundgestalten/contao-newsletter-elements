@@ -6,7 +6,7 @@ The core newsletter stays in charge of channels, recipients, double opt-in, unsu
 ## Features
 
 - Build an issue from elements: headline and text, image, text and image, button, divider or spacer, news teasers (with the news bundle).
-- Table based mails with inlined CSS, dark mode and a generated plain text part. Images are linked.
+- Table based mails with inlined CSS, dark mode and a generated plain text part. As in Contao, images are embedded in the mail unless "External images" is ticked in the issue.
 - Used by the core "send" page including its preview mail, plus a "Mail preview" button in the issue list.
 - Issues without elements are sent as before from the content field.
 - Scheduled send by cron with approval, batches, lock, send log, test send and alert mail.

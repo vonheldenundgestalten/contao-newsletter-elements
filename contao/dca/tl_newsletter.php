@@ -7,9 +7,6 @@ use Contao\CoreBundle\DataContainer\PaletteManipulator;
 // The elements are children of the issue: they are copied and deleted with it
 $GLOBALS['TL_DCA']['tl_newsletter']['config']['ctable'][] = 'tl_content';
 
-// Link images instead of embedding them (smaller mails)
-$GLOBALS['TL_DCA']['tl_newsletter']['fields']['externalImages']['default'] = true;
-
 PaletteManipulator::create()
     ->addLegend('nl_schedule_legend', null, PaletteManipulator::POSITION_APPEND)
     ->addField(['sendAt', 'sendTestOnly', 'sendApproved'], 'nl_schedule_legend', PaletteManipulator::POSITION_APPEND)
