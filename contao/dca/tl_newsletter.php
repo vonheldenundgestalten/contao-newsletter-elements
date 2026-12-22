@@ -45,13 +45,28 @@ $GLOBALS['TL_DCA']['tl_newsletter']['fields']['sendApproved'] = [
     'sql' => ['type' => 'boolean', 'default' => false],
 ];
 
-// Written by the cron only
+// Written by the cron only. inputType + readonly make them readable (never writable) through the Contao API/MCP,
+// they are not in any palette, so the backend form does not show them.
 foreach ([
-    'sendState' => ['type' => 'string', 'length' => 16, 'default' => 'idle'],
-    'sendTotal' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
-    'sendDone' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
-    'sendLock' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
-    'sendError' => ['type' => 'string', 'length' => 255, 'default' => ''],
-] as $field => $sql) {
-    $GLOBALS['TL_DCA']['tl_newsletter']['fields'][$field] = ['eval' => ['doNotCopy' => true], 'sql' => $sql];
+    'sendState' => [['type' => 'string', 'length' => 16, 'default' => 'idle'], ['maxlength' => 16]],
+    'sendTotal' => [['type' => 'integer', 'unsigned' => true, 'default' => 0], ['rgxp' => 'natural']],
+    'sendDone' => [['type' => 'integer', 'unsigned' => true, 'default' => 0], ['rgxp' => 'natural']],
+    'sendError' => [['type' => 'string', 'length' => 255, 'default' => ''], ['maxlength' => 255]],
+] as $field => [$sql, $eval]) {
+    $GLOBALS['TL_DCA']['tl_newsletter']['fields'][$field] = [
+        'inputType' => 'text',
+        'eval' => $eval + ['readonly' => true, 'doNotCopy' => true],
+        'sql' => $sql,
+    ];
 }
+$GLOBALS['TL_DCA']['tl_newsletter']['fields']['sendLock'] = [
+    'eval' => ['doNotCopy' => true],
+    'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
+];
+
+// Core fields, also exposed read-only: sent flag and time of the completed send
+$GLOBALS['TL_DCA']['tl_newsletter']['fields']['sent']['inputType'] = 'checkbox';
+$GLOBALS['TL_DCA']['tl_newsletter']['fields']['sent']['eval']['readonly'] = true;
+$GLOBALS['TL_DCA']['tl_newsletter']['fields']['date']['inputType'] = 'text';
+$GLOBALS['TL_DCA']['tl_newsletter']['fields']['date']['eval']['rgxp'] = 'datim';
+$GLOBALS['TL_DCA']['tl_newsletter']['fields']['date']['eval']['readonly'] = true;

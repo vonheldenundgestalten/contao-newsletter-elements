@@ -23,6 +23,30 @@
       <trans-unit id="tl_newsletter.sendApproved.1">
         <source>Without this approval nothing is sent automatically.</source><target>Ohne diese Freigabe wird nichts automatisch versendet.</target>
       </trans-unit>
+      <trans-unit id="tl_newsletter.sendState.0">
+        <source>Versandstatus</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendState.1">
+        <source>idle, sending, sent, failed oder dryrun. Wird nur vom Cron geschrieben.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendTotal.0">
+        <source>Empfänger</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendTotal.1">
+        <source>Anzahl der Empfänger des geplanten Versands. Wird nur vom Cron geschrieben.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendDone.0">
+        <source>Versendet</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendDone.1">
+        <source>Bisher vom geplanten Versand verschickte Mails. Wird nur vom Cron geschrieben.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendError.0">
+        <source>Letzter Fehler</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendError.1">
+        <source>Fehlermeldung eines fehlgeschlagenen Versands. Wird nur vom Cron geschrieben.</source>
+      </trans-unit>
       <trans-unit id="tl_newsletter.nlPreview.0">
         <source>Mail preview</source><target>Mail-Vorschau</target>
       </trans-unit>

@@ -23,6 +23,30 @@
       <trans-unit id="tl_newsletter.sendApproved.1">
         <source>Without this approval nothing is sent automatically.</source>
       </trans-unit>
+      <trans-unit id="tl_newsletter.sendState.0">
+        <source>Send state</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendState.1">
+        <source>idle, sending, sent, failed or dryrun. Written by the cron only.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendTotal.0">
+        <source>Recipients</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendTotal.1">
+        <source>Number of recipients of the scheduled send. Written by the cron only.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendDone.0">
+        <source>Sent</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendDone.1">
+        <source>Number of mails sent so far by the scheduled send. Written by the cron only.</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendError.0">
+        <source>Last error</source>
+      </trans-unit>
+      <trans-unit id="tl_newsletter.sendError.1">
+        <source>Error message of a failed send. Written by the cron only.</source>
+      </trans-unit>
       <trans-unit id="tl_newsletter.nlPreview.0">
         <source>Mail preview</source>
       </trans-unit>
